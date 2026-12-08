@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html>
+<head><title>Momentum</title></head>
+<body>
+  <h1>Momentum</h1>
+  <ul>
+    {% for task in tasks %}
+      <li>[P{{ task.priority }}] {{ task.title }}</li>
+    {% else %}
+      <li>No tasks yet.</li>
+    {% endfor %}
+  </ul>
+</body>
+</html>
