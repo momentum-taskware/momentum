@@ -3,6 +3,17 @@
 <head><title>Momentum</title></head>
 <body>
   <h1>Momentum</h1>
+  <form action="{{ url_for('main.create_task_form') }}" method="post">
+  <input name="title" placeholder="New task" required>
+  <select name="priority">
+    <option value="1">1 - High</option>
+    <option value="2">2</option>
+    <option value="3" selected>3 - Normal</option>
+    <option value="4">4</option>
+    <option value="5">5 - Low</option>
+  </select>
+  <button type="submit">Add task</button>
+</form>
   <ul>
     {% for task in tasks %}
       <li>[P{{ task.priority }}] {{ task.title }}</li>
