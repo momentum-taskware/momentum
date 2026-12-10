@@ -25,12 +25,17 @@ Built by the poor students using Scrum.
 
 ```
 momentum/
+├── .devcontainer/
+│   └── devcontainer.json  # Codespaces / dev container setup (Python 3.12, port 5000)
 ├── app/
 │   ├── __init__.py        # App factory and database setup
 │   ├── models.py          # Database tables (Task)
 │   ├── routes.py          # Pages and API endpoints
 │   └── templates/
 │       └── index.html     # Home page
+├── docs/
+│   └── images/
+│       └── layout.png     # Page layout mockup
 ├── tests/
 │   ├── conftest.py        # Shared test fixtures (test app, client)
 │   └── test_tasks.py      # Task tests
@@ -77,6 +82,32 @@ Open http://127.0.0.1:5000 in your browser.
 
 In VS Code, select the `.venv` interpreter
 (Ctrl+Shift+P → **Python: Select Interpreter**).
+
+## Getting Started in Codespaces
+
+Codespaces runs the project in the cloud, so you don't need Python installed
+locally.
+
+### 1. Open a Codespace
+Click the **Open in GitHub Codespaces** badge at the top of this README, or on
+GitHub go to **Code → Codespaces → Create codespace on main**.
+
+The first launch takes a few minutes. The dev container installs Python 3.12
+and the project dependencies automatically, so you can skip the virtual
+environment and `pip install` steps above.
+
+### 2. Start Flask
+In the Codespace terminal, run:
+```bash
+flask --app app run --debug
+```
+The app will not start until you run this command. `--debug` reloads the
+server automatically when you save a file.
+
+### 3. Open the app
+When Flask starts, Codespaces shows a pop-up for port 5000 (labeled
+**Momentum**). Click **Open in Browser**. You can also open it later from the
+**Ports** tab.
 
 ## Running Tests
 
