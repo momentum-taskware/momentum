@@ -1,8 +1,8 @@
 {
   "name": "Momentum Dev Environment",
-  "image": "https://microsoft.com",
+  "image": "mcr.microsoft.com/devcontainers/python:3.12",
   "postCreateCommand": "pip install --user -r requirements.txt",
-  "forwardPorts":,
+  "forwardPorts": [5000],
   "portsAttributes": {
     "5000": {
       "label": "Momentum",
