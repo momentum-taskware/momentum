@@ -1,0 +1,26 @@
+{
+  "name": "Momentum Dev Environment",
+  "image": "https://microsoft.com",
+  "postCreateCommand": "pip install --user -r requirements.txt",
+  "forwardPorts":,
+  "portsAttributes": {
+    "5000": {
+      "label": "Flask App",
+      "onAutoForward": "notify"
+    }
+  },
+  "customizations": {
+    "vscode": {
+      "settings": {
+        "python.defaultInterpreterPath": "/usr/local/bin/python",
+        "python.testing.pytestEnabled": true,
+        "python.testing.unittestEnabled": false
+      },
+      "extensions": [
+        "ms-python.python",
+        "ms-python.vscode-pylance",
+        "GitHub.vscode-pull-request-github"
+      ]
+    }
+  }
+}
