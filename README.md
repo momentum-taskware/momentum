@@ -3,6 +3,8 @@
 
 [![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/Beowolf009/momentum?quickstart=1)
 
+**Current sprint:** [Sprint 1](https://github.com/Beowolf009/momentum/milestone/1)
+
 Momentum is a web-based task tracker. Users can create and manage tasks with
 priorities, due dates, estimated completion times, and recurring schedules.
 Tasks are organized in **The Stack**, which sorts them by what needs attention
