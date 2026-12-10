@@ -1,4 +1,7 @@
-# momentum# Momentum
+# Momentum
+
+
+[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/Beowolf009/momentum?quickstart=1)
 
 Momentum is a web-based task tracker. Users can create and manage tasks with
 priorities, due dates, estimated completion times, and recurring schedules.
@@ -122,3 +125,4 @@ passing, and CI is green.
   doesn't modify existing tables. Delete `momentum.db` and restart the app to
   rebuild it. (We plan to add Flask-Migrate later to handle this properly.)
 - Never commit real passwords or secrets. Use GitHub Secrets for those.
+
