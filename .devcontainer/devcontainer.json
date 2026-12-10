@@ -5,7 +5,7 @@
   "forwardPorts":,
   "portsAttributes": {
     "5000": {
-      "label": "Flask App",
+      "label": "Momentum",
       "onAutoForward": "notify"
     }
   },
