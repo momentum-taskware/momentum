@@ -12,7 +12,7 @@ first.
 
 Built by the poor students using Scrum.
 
-## Tech Stack
+## Tech Stack #toaster
 
 | Layer          | Technology                                |
 |----------------|-------------------------------------------|
