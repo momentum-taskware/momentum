@@ -1,9 +1,9 @@
 # Momentum
 
 
-[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/Beowolf009/momentum?quickstart=1)
+[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/momentum-taskware/momentum?quickstart=1)
 
-**Current sprint:** [Sprint 1](https://github.com/Beowolf009/momentum/milestone/1)
+**Current sprint:** [Sprint 1](https://github.com/momentum-taskware/momentum/milestone/1)
 
 Momentum is a web-based task tracker. Users can create and manage tasks with
 priorities, due dates, estimated completion times, and recurring schedules.
@@ -12,7 +12,7 @@ first.
 
 Built by the poor students using Scrum.
 
-## Tech Stack #toaster
+## Tech Stack 
 
 | Layer          | Technology                                |
 |----------------|-------------------------------------------|
@@ -52,7 +52,7 @@ momentum/
 
 ### 1. Clone the repo
 ```bash
-git clone https://github.com/Beowolf009/momentum.git
+git clone https://github.com/momentum-taskware/momentum.git
 cd momentum
 ```
 
