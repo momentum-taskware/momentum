@@ -2,6 +2,7 @@ from flask import Blueprint, jsonify, request, render_template
 from flask import Blueprint, jsonify, request, render_template, redirect, url_for
 from . import db
 from .models import Task
+from datetime import date
 
 bp = Blueprint("main", __name__)
 
@@ -19,12 +20,42 @@ def create_task():
     db.session.add(task)
     db.session.commit()
     return jsonify(id=task.id, title=task.title, priority=task.priority), 201
+
 #added ability to add task directly from broswer. 
 @bp.route("/tasks", methods=["POST"])
 def create_task_form():
     title = request.form.get("title", "").strip()
-    if title:
-        priority = int(request.form.get("priority", 3))
-        db.session.add(Task(title=title, priority=priority))
-        db.session.commit()
+    description = request.form.get("description", "").strip()
+    priority = int(request.form.get("priority", 3))
+    estimated_minutes = request.form.get("estimated_minutes", "")
+    due_date = request.form.get("due_date", "")
+    # Validate required fields
+    if not title or not estimated_minutes or not due_date:
+        return "Missing required fields", 400
+
+    try:
+        priority = int(priority)
+        estimated_minutes = int(estimated_minutes)
+        due_date = date.fromisoformat(due_date)
+
+        if priority not in range(1, 6):
+            return "Priority must be between 1 and 5", 400
+
+        if estimated_minutes <= 0:
+            return "Estimated minutes must be greater than zero", 400
+
+    except ValueError:
+        return "Invalid form data", 400
+
+    task = Task(
+        title=title,
+        description=description,
+        priority=priority,
+        estimated_minutes=estimated_minutes,
+        due_date=due_date
+    )
+
+    db.session.add(task)
+    db.session.commit()
+
     return redirect(url_for("main.index"))

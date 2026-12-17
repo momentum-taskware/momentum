@@ -1,19 +1,11 @@
 <!DOCTYPE html>
 <html>
-<head><title>Momentum</title></head>
+<head>
+  <title>Momentum</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
 <body>
   <h1>Momentum</h1>
-  <form action="{{ url_for('main.create_task_form') }}" method="post">
-  <input name="title" placeholder="New task" required>
-  <select name="priority">
-    <option value="1">1 - High</option>
-    <option value="2">2</option>
-    <option value="3" selected>3 - Normal</option>
-    <option value="4">4</option>
-    <option value="5">5 - Low</option>
-  </select>
-  <button type="submit">Add task</button>
-</form>
   <ul>
     {% for task in tasks %}
       <li>[P{{ task.priority }}] {{ task.title }}</li>
@@ -21,5 +13,45 @@
       <li>No tasks yet.</li>
     {% endfor %}
   </ul>
+
+<!--Task Button-->
+  <button type="button" id="openTaskModal">
+    + Add Task
+  </button>
+
+<!--Modal Task Form-->
+  <div id="taskModal" class="modal" style="display: none;">
+    <div class="modal-content">
+      <h2>Creat a Task</h2>
+        <form action="{{ url_for('main.create_task_form') }}" method="post">
+
+            <label for="title">Task Title</label>
+            <input type="text" id="title" name="title" maxlength="200" required>
+
+            <label for="description">Description</label>
+            <textarea id="description" name="description"></textarea>
+
+            <label for="priority">Priority</label>
+            <select id="priority" name="priority" required> 
+                <option value="1">1 - High</option>
+                <option value="2">2</option>
+                <option value="3">3 - Moderate</option>
+                <option value="4">4</option>
+                <option value="5">5 - Low</option>
+            </select>
+
+            <label for="estimated_minutes">Estimated Time (Minutes)</label>
+            <input type="number" id="estimated_minutes" name="estimated_minutes" min="1" required>
+
+            <label for="due_date">Due Date</label>
+            <input type="date" id="due_date" name="due_date" required>
+
+            <button type="submit">Create Task</button>
+            <button type="button" id="closeTaskModal">Cancel</button>
+
+        </form>
+    </div>
+  </div>
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
 </body>
 </html>
