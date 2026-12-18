@@ -1,5 +1,37 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700&display=swap');
 
-/* Task Form */
+/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        Reusable Colors / Fonts
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
+:root {
+    /* Primary Colors */
+    --primary-color: #4F9FA8;
+    --primary-hover: #3F8790;
+
+    /* Background Colors */
+    --background-color: #EFF7F7;
+    --surface-color: #FFFFFF;
+    --overlay-color: rgba(0, 0, 0, 0.6);
+
+    /* Text Colors */
+    --text-color: #263F50;
+    --muted-text: #6B7C85;
+
+    /* Borders */
+    --border-color: #D5E1E3;
+
+    /* Effects */
+    --focus-glow: rgba(79, 159, 168, 0.15);
+
+    /* Typography */
+    --font-primary: 'Roboto', sans-serif;
+}
+
+/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        TASK FORM BEGIN
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
+
+/* Task Form Background Overlay */
 .modal {
     display: none;
     position: fixed;
@@ -8,15 +40,117 @@
     top: 0;
     width: 100%;
     height: 100%;
-    background-color:rgba(0,0,0,0.6);
+    background-color: var(--overlay-color);
 }
 
+/* Task Form Container */
 .modal-content {
-    background-color: white;
+    font-family: var(--font-primary);
+    background-color: var(--surface-color);
     width: 90%;
     max-width: 500px;
-    margin: 8% auto;
-    padding: 25px;
-    border-radius: 12px;
+    margin: 6% auto;
+    padding: 30px;
+    border-radius: 16px;
     position: relative;
+    box-shadow: 0 10px 35px rgba(0,0,0,0.2);
 }
+
+/* Form Input Font */
+.modal-content input,
+.modal-content select,
+.modal-content textarea,
+.modal-content button {
+    font-family: var(--font-primary);
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text-color)
+}
+
+/* Heading */
+.modal-content h2 {
+    margin-top: 0;
+    margin-bottom: 25px;
+    font-size:  24px;
+    color: var(--text-color);
+}
+
+/* Layout */
+.modal-content form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+/* Labels */
+.modal-content label {
+    font-weight: 600;
+    font-size: 14px;
+    color: var(--text-color);
+}
+
+/* Form Inputs */
+.modal-content input, .modal-content select, .modal-content textarea {
+    width: 100%;
+    padding: 11px 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    font-size: 14px;
+    box-sizing: border-box;
+    margin-bottom: 10px;
+}
+
+/* Description Box */
+.modal-content textarea {
+    min-height: 90px;
+    resize: vertical;
+}
+
+/* Input Effects */
+.modal-content input:focus, .modal-content select:focus, .modal-content textarea:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px var(--focus-glow);
+}
+
+/* Shared button styling */
+.modal-content button {
+    padding: 12px 24px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    transition: all 0.2s ease;
+}
+
+/* Create Task button */
+.modal-content button[type="submit"] {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+.modal-content button[type="submit"]:hover {
+    background-color: var(--primary-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
+}
+
+/* Cancel button */
+.modal-content button[type="button"] {
+    background-color: var(--background-color);
+    color: var(--text-color);
+}
+
+.modal-content button[type="button"]:hover {
+    background-color: var(--border-color);
+}
+
+/* Click effect */
+.modal-content button:active {
+    transform: scale(0.97);
+}
+
+/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        TASK FORM END
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
