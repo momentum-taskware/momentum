@@ -1,31 +1,207 @@
 @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700&display=swap');
 
+*{
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    width: 100%;
+}
+
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
         Reusable Colors / Fonts
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 :root {
     /* Primary Colors */
-    --primary-color: #4F9FA8;
-    --primary-hover: #3F8790;
+    --primary-color: #c97845;
+    --primary-hover: #AD6035;
+    --primary-hover-bg: rgba(201, 120, 69, 0.25);
 
     /* Background Colors */
-    --background-color: #EFF7F7;
-    --surface-color: #FFFFFF;
+    --background-color: #e7e7e7; 
+    --surface-color: #F8F8F8;
     --overlay-color: rgba(0, 0, 0, 0.6);
 
     /* Text Colors */
-    --text-color: #263F50;
-    --muted-text: #6B7C85;
+    --text-color: #1F1A24; 
+    --muted-text: #81766f;
 
     /* Borders */
-    --border-color: #D5E1E3;
+    --border-color: #CFC0B0;
 
     /* Effects */
-    --focus-glow: rgba(79, 159, 168, 0.15);
+    --focus-glow: rgba(201, 120, 69, 0.22);
 
     /* Typography */
     --font-primary: 'Roboto', sans-serif;
 }
+/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        DASHBOARD BEGIN
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
+
+.dashboard-container {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
+    height: 100vh;
+    width: 100%;
+    padding: 20px;
+    background-color: var(--background-color);
+}
+
+/* LEFT SIDEBAR CONTENT BEGIN */
+.left-sidebar {
+    display: flex;
+    flex-direction: column;
+    background-color: var(--surface-color);
+    border-radius: 16px;
+    min-width: 0;
+}
+
+.momentum-title {
+    display: flex;
+    font-weight: 700;
+    font-size: 40px;
+    letter-spacing: 2px;
+    font-family: var(--font-primary);
+    align-items: center;
+    justify-content: center;
+    color: var(--primary-color);
+}
+
+.default-stacks ul {
+    width: 100%;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.menu-title {
+    font-family: var(--font-primary);
+    color: var(--text-color);
+    padding-left: 15px;
+    margin-bottom: 5px;
+    font-size: 20px;
+}
+
+.menu-button {
+    display: block;
+    margin: 0 auto;
+    padding: 10px 14px;
+    background-color: transparent;
+    border: none;
+    border-radius: 8px;
+    width: 90%;
+    text-align: left;
+    font-family: var(--font-primary);
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--muted-text);
+    cursor: pointer;
+}
+
+.menu-button:hover {
+    background-color: var(--primary-hover-bg);
+    color: var(--primary-hover);
+}
+
+.stacks-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-left: 0;
+    padding-right: 18px;
+    margin-top: 20px;
+}
+
+.stacks-title {
+    font-family: var(--font-primary);
+    color: var(--text-color);
+    padding-left: 15px;
+    margin: 0;
+    margin-bottom: 5px;
+    font-size: 20px;
+}
+
+#addStackButton {
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 23px;
+    height: 23px;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+#addStackButton:hover {
+    background-color: var(--primary-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
+}
+
+.button-area {
+    margin-top: auto;
+}
+
+#openTaskModal {
+    display: block;
+    width: 90%;
+    padding: 14px;
+    margin: 12px auto;
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    font-family: var(--font-primary);
+    font-size: 20px;
+    font-weight: 500;
+}
+
+#openTaskModal:hover {
+    background-color: var(--primary-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
+}
+/* LEFT SIDEBAR CONTENT END */
+
+.dashboard-header {
+    background-color: var(--surface-color);
+    min-height: 100px;
+    border-radius: 16px;
+    min-width: 0;
+}
+
+.profile-section {
+    background-color: var(--surface-color);
+    min-height: 100px;
+    border-radius: 16px;
+    min-width: 0;
+}
+
+.stacks-view {
+    background-color: var(--surface-color);
+    min-height: 400px;
+    overflow-y: auto;
+    border-radius: 16px;
+    min-width: 0;
+}
+
+.dashboard-content {
+    display: grid;
+    grid-template-rows: auto auto minmax(0, 1fr);
+    min-height: 0;
+    gap: 20px;
+    padding-left: 20px;
+    padding-top: 0px;
+    min-width: 0;
+}
+
+
+/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        DASHBOARD END
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
         TASK FORM BEGIN
@@ -139,11 +315,12 @@
 /* Cancel button */
 .modal-content button[type="button"] {
     background-color: var(--background-color);
-    color: var(--text-color);
+    color: white;
 }
 
 .modal-content button[type="button"]:hover {
     background-color: var(--border-color);
+    color: var(--background-color)
 }
 
 /* Click effect */
@@ -154,3 +331,18 @@
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
         TASK FORM END
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
+
+/*Media query to change layout by screensize*/
+@media (max-width: 768px){
+    .dashboard-container {
+        grid-template-columns: 1fr;
+        height: auto;
+        min-height: 100vh;
+    }
+    .dashboard-container {
+        order: 1;
+    }
+    .left-sidebar {
+        order: 2;
+    }
+}
