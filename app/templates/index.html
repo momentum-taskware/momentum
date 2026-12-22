@@ -56,6 +56,42 @@
       </section>
 
       <section class="stacks-view">
+        <div class="data-heading">
+          <h2>Pinned Tasks</h2>
+        </div>
+
+        <div class="stack-container">
+          {% for task in tasks %}
+            <div class="task-card">
+              <!--Header-->
+              <div class="task-header">
+                <h3>{{ task.title }}</h3>
+                <div class="priority-indicator priority-{{ task.priority }}">
+                </div>
+            </div>
+            <!--Task Information-->
+            <div class="task-details">
+                <p>{{ task.description }}</p>
+
+                <div class="task-metadata">
+                    <p>{{ task.estimated_minutes }} minutes</p>
+                    <p>Due: {{ task.due_date }}</p>
+                </div>
+            </div>
+            <!--Buttons-->
+            <div class="task-actions">
+                <form action="{{ url_for('main.complete_task', task_id=task.id) }}" method="POST">
+                    <button type="submit">Complete Task</button>
+                </form>
+                <form action="{{ url_for('main.delete_task', task_id=task.id) }}" method="POST">
+                    <button type="submit">Cancel Task</button>
+                </form>
+            </div>
+        </div>
+          {% else %}
+            <p>Add a task!</p>
+          {% endfor %}
+        </div>
         <!--Implement Stack View-->
       </section>
     </div>

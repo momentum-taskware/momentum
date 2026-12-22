@@ -166,12 +166,16 @@ body {
 }
 /* LEFT SIDEBAR CONTENT END */
 
+/* DASHBOARD HEADER BEGIN */
 .dashboard-header {
     background-color: var(--surface-color);
     min-height: 100px;
     border-radius: 16px;
     min-width: 0;
 }
+/* DASHBOARD HEADER END */
+
+/* PROFILE SECTION BEGIN */
 
 .profile-section {
     background-color: var(--surface-color);
@@ -180,8 +184,13 @@ body {
     min-width: 0;
 }
 
+/* PROFILE SECTION END */
+
+/* STACK VIEW BEGIN */
+
 .stacks-view {
     background-color: var(--surface-color);
+    padding: 20px;
     min-height: 400px;
     overflow-y: auto;
     border-radius: 16px;
@@ -194,10 +203,161 @@ body {
     min-height: 0;
     gap: 20px;
     padding-left: 20px;
-    padding-top: 0px;
+    padding-top: 0;
     min-width: 0;
 }
 
+.data-heading{
+    font-family: var(--font-primary);
+    color: var(--text-color);
+}
+
+/* Task Card */
+.task-card {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    gap: 12px;
+    position: relative;
+    width: 350px;
+    height: 200px;
+    box-sizing: border-box;
+    border-radius: 16px;
+    background-color: #f0efee;
+    color: var(--text-color);
+    padding: 15px;
+    font-family: var(--font-primary);
+    border: 1px solid #c97c48;
+}
+
+/* Header */
+.task-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+.task-header h3 {
+    font-size: 20px;
+    font-weight: 700;
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+/* Priority */
+.priority-indicator {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+/* Priority Colors */
+.priority-1 {
+    background-color: #ff4444;
+    box-shadow: 0 0 8px #ff4444, 0 0 16px #ff4444;
+}
+
+.priority-2 {
+    background-color: #ff8c42;
+    box-shadow: 0 0 8px #ff8c42, 0 0 16px #ff8c42;
+}
+
+.priority-3 {
+    background-color: #f5d547;
+    box-shadow: 0 0 8px #f5d547, 0 0 16px #f5d547;
+}
+
+.priority-4 {
+    background-color: #4b9cd3;
+    box-shadow: 0 0 8px #4b9cd3, 0 0 16px #4b9cd3;
+}
+
+.priority-5 {
+    background-color: #50c878;
+    box-shadow: 0 0 8px #50c878, 0 0 16px #50c878;
+}
+
+/* Task Details */
+.task-details {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 0;
+    overflow: hidden;
+}
+
+.task-card p {
+    font-size: 14px;
+    line-height: 1.5;
+    margin: 0;
+}
+
+.task-details > p {
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+}
+
+.task-metadata {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+/* Buttons */
+.task-actions {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.task-actions form {
+    margin: 0;
+}
+
+/* Shared Task Action Buttons */
+.task-actions button {
+    padding: 10px 16px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+    transition: all 0.2s ease;
+    font-family: var(--font-primary);
+}
+
+/* Complete Task */
+.task-actions form:first-child button {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+.task-actions form:first-child button:hover {
+    background-color: var(--primary-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
+}
+
+/* Cancel Task */
+.task-actions form:last-child button {
+    background-color: var(--background-color);
+    color: var(--text-color);
+}
+
+.task-actions form:last-child button:hover {
+    background-color: var(--border-color);
+}
+
+/* Click Effect */
+.task-actions button:active {
+    transform: scale(0.97);
+}
+/* STACK VIEW END */
 
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
         DASHBOARD END
@@ -315,12 +475,11 @@ body {
 /* Cancel button */
 .modal-content button[type="button"] {
     background-color: var(--background-color);
-    color: white;
+    color: var(--text-color);
 }
 
 .modal-content button[type="button"]:hover {
     background-color: var(--border-color);
-    color: var(--background-color)
 }
 
 /* Click effect */
