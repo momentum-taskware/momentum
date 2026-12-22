@@ -1,8 +1,7 @@
-from flask import Blueprint, jsonify, request, render_template
-from flask import Blueprint, jsonify, request, render_template, redirect, url_for
+from flask import Blueprint, jsonify, request, render_template, redirect, url_for, abort
 from . import db
 from .models import Task
-from datetime import date, datetime
+from datetime import date, datetime, UTC
 
 bp = Blueprint("main", __name__)
 
@@ -26,7 +25,7 @@ def create_task():
 def create_task_form():
     title = request.form.get("title", "").strip()
     description = request.form.get("description", "").strip()
-    priority = int(request.form.get("priority", 3))
+    priority = request.form.get("priority", 3)
     estimated_minutes = request.form.get("estimated_minutes", "")
     due_date = request.form.get("due_date", "")
     # Validate required fields
@@ -55,15 +54,19 @@ def create_task_form():
 
 @bp.route("/task/<int:task_id>/complete", methods=["POST"])
 def complete_task(task_id):
-    task = Task.query.get_or_404(task_id)
+    task = db.session.get(Task, task_id)
+    if task is None:
+        abort(404)
     task.completed = True
-    task.completed_at = datetime.utcnow()
+    task.completed_at = datetime.now(UTC)
     db.session.commit()
     return redirect(url_for("main.index"))
 
 @bp.route("/task/<int:task_id>/delete", methods=["POST"])
 def delete_task(task_id):
-    task=Task.query.get_or_404(task_id)
+    task = db.session.get(Task, task_id)
+    if task is None:
+        abort(404)
     db.session.delete(task)
     db.session.commit()
     return redirect(url_for("main.index"))

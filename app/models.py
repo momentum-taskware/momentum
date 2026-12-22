@@ -12,7 +12,7 @@ class Task(db.Model):
     estimated_minutes = db.Column(db.Integer)
     due_date = db.Column(db.Date)
     completed = db.Column(db.Boolean, default=False)
-    completed_at = db.Column(db.DateTime)
+    completed_at = db.Column(db.DateTime(timezone=True))
 
 
 class User(db.Model):
