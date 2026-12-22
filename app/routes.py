@@ -1,7 +1,7 @@
 from flask import Blueprint, jsonify, request, render_template, redirect, url_for, abort
 from . import db
 from .models import Task
-from datetime import date, datetime, UTC
+from datetime import date, datetime
 
 bp = Blueprint("main", __name__)
 
